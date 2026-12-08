@@ -1,0 +1,11 @@
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const auth = require("./src/auth");
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.use(auth.load);
+app.use("/api", require("./src/routes"));
+app.use(express.static("public"));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log("Boutique sur http://localhost:" + port));
